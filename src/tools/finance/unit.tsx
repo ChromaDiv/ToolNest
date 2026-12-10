@@ -2,12 +2,10 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
 import { Panel } from "../shared/ui";
-import { useTrackWhen } from "./shared";
 import { convert, fmt, KINDS } from "./units";
 
-export default function UnitConverter({ slug }: ToolProps) {
+export default function UnitConverter() {
   const [kindId, setKindId] = useState(KINDS[0].id);
   const kind = KINDS.find((k) => k.id === kindId)!;
   const [from, setFrom] = useState(kind.from);
@@ -15,7 +13,6 @@ export default function UnitConverter({ slug }: ToolProps) {
   const [value, setValue] = useState("1");
   const v = parseFloat(value.replace(/,/g, ""));
   const out = Number.isFinite(v) ? convert(kind, v, from, to) : NaN;
-  useTrackWhen(slug, Number.isFinite(out) && value !== "1");
   const pick = (id: string) => {
     const k = KINDS.find((x) => x.id === id)!;
     setKindId(id);

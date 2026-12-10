@@ -13,7 +13,8 @@ import { qrContent } from "./qr";
 import type { PageContent } from "./types";
 
 // Copy is written with the placeholder brand; swap in the configured name everywhere.
-const brand = <T,>(x: T): T => (site.name === "ToolNest" ? x : JSON.parse(JSON.stringify(x).replaceAll("ToolNest", site.name)));
+// The copy is written as "ToolNest" (its first name) and gets the current brand here.
+const brand = <T,>(x: T): T => JSON.parse(JSON.stringify(x).replaceAll("ToolNest", site.name));
 
 export const toolContent: Record<string, PageContent> = brand({
   ...imageContent,

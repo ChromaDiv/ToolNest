@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, safeName } from "../shared/files";
 import { canvasBlob, openForEdit, openForRender, PDF_MAX, pageView, pdfBlob, renderPage } from "../shared/pdf";
@@ -105,7 +103,7 @@ function DrawPad({ ink, onChange }: { ink: string; onChange: (s: Sig | null) => 
   );
 }
 
-export default function SignTool({ slug }: ToolProps) {
+export default function SignTool() {
   const [file, setFile] = useState<File | null>(null);
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null);
   const [pageNo, setPageNo] = useState(1);
@@ -206,7 +204,6 @@ export default function SignTool({ slug }: ToolProps) {
         page.drawImage(img, { ...view.at(u, v), width: w, height: h, rotate: degrees(view.rotation) });
       }
       downloadBlob(pdfBlob(await pdf.save()), safeName(file.name.replace(/\.pdf$/i, "") + "-signed", "pdf"));
-      trackToolUse(slug);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Signing failed.");
     } finally {

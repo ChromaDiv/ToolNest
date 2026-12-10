@@ -1,10 +1,9 @@
 "use client";
 
 import qrcode from "qrcode-generator";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Icon } from "@/components/icons";
 import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { downloadBlob } from "../shared/files";
 import { Choice, Field, Panel, Section } from "../shared/ui";
 import { buildPayload, contrast, isInverted, type QrFields, type QrType } from "./payload";
@@ -102,7 +101,7 @@ async function svgImage(file: File) {
 
 const svgUrl = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
-export default function QrTool({ slug, preset }: ToolProps) {
+export default function QrTool({ preset }: ToolProps) {
   const [type, setType] = useState<QrType>((preset as { qrType?: QrType } | undefined)?.qrType ?? "url");
   const [fields, setFields] = useState<QrFields>({ enc: "WPA" });
   const [fg, setFg] = useState("#111111");
@@ -112,7 +111,6 @@ export default function QrTool({ slug, preset }: ToolProps) {
   const [ecChoice, setEc] = useState<Ec>("M");
   const [logo, setLogo] = useState<string | null>(null);
   const [logoError, setLogoError] = useState("");
-  const tracked = useRef(false);
 
   const ec: Ec = logo ? "H" : ecChoice;
   const payload = buildPayload(type, fields);
@@ -128,13 +126,6 @@ export default function QrTool({ slug, preset }: ToolProps) {
   const ratio = contrast(fg, bg);
   const lowContrast = ratio < 4;
   const inverted = isInverted(fg, bg);
-
-  const markUsed = () => {
-    if (!tracked.current) {
-      tracked.current = true;
-      trackToolUse(slug);
-    }
-  };
 
   const [pngError, setPngError] = useState("");
   const downloadPng = async () => {
@@ -153,7 +144,6 @@ export default function QrTool({ slug, preset }: ToolProps) {
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(img, 0, 0, size, size);
     c.toBlob((b) => b && downloadBlob(b, `qr-${type}.png`), "image/png");
-    markUsed();
   };
 
   const onLogo = async (file: File | undefined) => {
@@ -295,7 +285,6 @@ export default function QrTool({ slug, preset }: ToolProps) {
               disabled={!svg}
               onClick={() => {
                 downloadBlob(new Blob([svg], { type: "image/svg+xml" }), `qr-${type}.svg`);
-                markUsed();
               }}
             >
               <Icon name="download" size={18} /> SVG

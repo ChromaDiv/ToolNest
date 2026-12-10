@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { MB } from "../shared/files";
 import { ErrorText, Panel, Section } from "../shared/ui";
@@ -25,7 +23,7 @@ const wifi = (s: string) => {
   return { ssid: get("S"), password: get("P"), type: get("T") || "nopass" };
 };
 
-export default function ScanTool({ slug }: ToolProps) {
+export default function ScanTool() {
   const [result, setResult] = useState<string | null>(null);
   const [camera, setCamera] = useState(false);
   const [error, setError] = useState("");
@@ -35,7 +33,6 @@ export default function ScanTool({ slug }: ToolProps) {
 
   const found = (text: string) => {
     setResult(text);
-    trackToolUse(slug);
     if (navigator.vibrate) navigator.vibrate(60);
   };
 
@@ -76,7 +73,7 @@ export default function ScanTool({ slug }: ToolProps) {
       alive = false;
       cancelAnimationFrame(raf);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs per camera session
+
   }, [camera]);
 
   useEffect(() => () => stream.current?.getTracks().forEach((t) => t.stop()), []);

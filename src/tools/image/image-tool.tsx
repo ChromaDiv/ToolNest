@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { trackToolUse } from "@/lib/supabase";
 import type { ImagePreset } from "@/lib/tools";
 import type { ToolProps } from "@/components/tool-renderer";
 import { Dropzone } from "../shared/dropzone";
@@ -47,7 +46,6 @@ export default function ImageTool({ slug, preset }: ToolProps) {
   const set = <K extends keyof ImageOptions>(k: K, v: ImageOptions[K]) => setO((prev) => ({ ...prev, [k]: v }));
   const [zipping, setZipping] = useState(false);
   const run = useRef(0);
-  const tracked = useRef(false);
 
   const itemsRef = useRef(items);
   useEffect(() => {
@@ -79,10 +77,6 @@ export default function ImageTool({ slug, preset }: ToolProps) {
           if (token !== run.current) return;
           const name = safeName(file.name, extFor(r.type));
           update(id, { status: "done", out: { blob: r.blob, name, w: r.w, h: r.h, url: URL.createObjectURL(r.blob) } });
-          if (!tracked.current) {
-            tracked.current = true;
-            trackToolUse(slug);
-          }
         } catch (e) {
           if (token !== run.current) return;
           update(id, { status: "error", error: e instanceof Error ? e.message : "Something went wrong with this image." });

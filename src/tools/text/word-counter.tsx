@@ -1,18 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
-import { useTrackWhen } from "../finance/shared";
 import { Panel } from "../shared/ui";
 import { countText } from "./logic";
 
 const n = (v: number) => new Intl.NumberFormat("en-US").format(v);
 const mins = (m: number) => (m < 1 ? `${Math.max(1, Math.round(m * 60))} sec` : `${Math.round(m)} min`);
 
-export default function WordCounter({ slug }: ToolProps) {
+export default function WordCounter() {
   const [text, setText] = useState("");
   const c = countText(text);
-  useTrackWhen(slug, c.words > 20);
   const stats = [
     ["Words", n(c.words)],
     ["Characters", n(c.chars)],

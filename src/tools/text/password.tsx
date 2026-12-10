@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { useTrackWhen } from "../finance/shared";
 import { Field, Panel } from "../shared/ui";
 import { entropyBits, makePassword, SETS } from "./logic";
 
@@ -23,7 +21,7 @@ function strength(bits: number) {
   return { label: "Weak", w: "25%", c: "bg-danger" };
 }
 
-export default function PasswordGenerator({ slug }: ToolProps) {
+export default function PasswordGenerator() {
   const [len, setLen] = useState(16);
   const [o, setO] = useState<Opts>({ lower: true, upper: true, digits: true, symbols: true, similar: false });
   const [pw, setPw] = useState("");
@@ -33,7 +31,6 @@ export default function PasswordGenerator({ slug }: ToolProps) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- randomness must come from the client
     setPw(makePassword(len, o));
   }, [len, o]);
-  useTrackWhen(slug, copied);
   const pool = (["lower", "upper", "digits", "symbols"] as const).filter((k) => o[k]).reduce((a, k) => a + SETS[k].length + (o.similar && k !== "symbols" ? SETS.similar[k].length : 0), 0);
   const s = strength(entropyBits(len, pool));
   const none = !o.lower && !o.upper && !o.digits && !o.symbols;

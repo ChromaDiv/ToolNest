@@ -1,6 +1,8 @@
-# ToolNest design system
+# DeskKit design system
 
-Direction: Apple-inspired. Light grey canvas with white surfaces, near-black type, one blue accent, big confident headlines, generous space, soft shadows instead of borders on cards, frosted sticky header. Every tool page uses the same skeleton, so users learn it once.
+Direction: MyMacLab aluminium (matches mymaclab.com). Dark is Space black (#121417) with a brushed texture; light is brushed silver (#ECEEF1). Inter Tight headlines, Inter text, one accent: iris (#5B47E0 light / #9D8CFF dark), next to DeskReach's jade and DeskRemote's amber. The colour table below predates the rebrand; `src/app/globals.css` is the source of truth.
+
+Original direction: Apple-inspired. Light grey canvas with white surfaces, near-black type, one blue accent, big confident headlines, generous space, soft shadows instead of borders on cards, frosted sticky header. Every tool page uses the same skeleton, so users learn it once.
 
 ## Colour (CSS variables in `src/app/globals.css`)
 

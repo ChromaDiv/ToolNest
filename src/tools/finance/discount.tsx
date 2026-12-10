@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
 import { Choice, Panel, Section } from "../shared/ui";
-import { CurrencySelect, Disclaimer, num, NumberField, Stat, useCurrency, useTrackWhen } from "./shared";
+import { CurrencySelect, Disclaimer, num, NumberField, Stat, useCurrency } from "./shared";
 
-export default function Discount({ slug }: ToolProps) {
+export default function Discount() {
   const { cur, set, money } = useCurrency();
   const [price, setPrice] = useState("1200");
   const [disc, setDisc] = useState("15");
@@ -16,7 +15,6 @@ export default function Discount({ slug }: ToolProps) {
   const D = disc === "" ? 0 : num(disc);
   const T = tax === "" ? 0 : num(tax);
   const valid = P > 0 && D >= 0 && D <= 100 && T >= 0 && T <= 100;
-  useTrackWhen(slug, valid);
 
   const discountAmt = (P * D) / 100;
   const afterDiscount = P - discountAmt;

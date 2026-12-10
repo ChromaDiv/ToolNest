@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AdSlot } from "./ad-slot";
 import { Breadcrumbs } from "./breadcrumbs";
 import { Faq } from "./faq";
 import { ToolList } from "./tool-list";
@@ -23,9 +22,6 @@ export function HubPage({ slug, category, name }: { slug: string; category: Cate
       </header>
       <div className="mt-8">
         <ToolList tools={toolsIn(category)} cols={3} />
-      </div>
-      <div className="mt-10">
-        <AdSlot variant="banner" />
       </div>
       <div className="mt-16 space-y-16">
         <section aria-labelledby="how">

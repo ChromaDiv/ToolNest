@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { BoxEditor, fitBox, type R } from "../shared/box-editor";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, formatBytes, MB, safeName } from "../shared/files";
@@ -25,7 +23,7 @@ type RatioId = (typeof RATIOS)[number]["value"];
 export const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif";
 export const IMAGE_EXTS = ["jpg", "jpeg", "png", "webp", "heic", "heif"];
 
-export default function CropTool({ slug }: ToolProps) {
+export default function CropTool() {
   const [file, setFile] = useState<File | null>(null);
   const [img, setImg] = useState<ImageBitmap | null>(null);
   const [box, setBox] = useState<R>({ x: 0, y: 0, w: 0, h: 0 });
@@ -62,7 +60,6 @@ export default function CropTool({ slug }: ToolProps) {
       const blob = await canvasBlob(c, type, 0.92);
       // Safari returns PNG when asked for WebP; name the file after what was actually made.
       downloadBlob(blob, safeName(file.name.replace(/\.[^.]+$/, "") + "-cropped", blob.type.split("/")[1].replace("jpeg", "jpg")));
-      trackToolUse(slug);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Cropping failed.");
     } finally {

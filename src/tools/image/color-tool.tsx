@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { MB } from "../shared/files";
 import { ErrorText, Panel, Section } from "../shared/ui";
@@ -40,7 +38,7 @@ function Swatch({ rgb, big, note }: { rgb: RGB; big?: boolean; note?: string }) 
   );
 }
 
-export default function ColorTool({ slug }: ToolProps) {
+export default function ColorTool() {
   const [img, setImg] = useState<ImageBitmap | null>(null);
   const [picked, setPicked] = useState<RGB | null>(null);
   const [colors, setColors] = useState<{ rgb: RGB; share: number }[]>([]);
@@ -71,7 +69,6 @@ export default function ColorTool({ slug }: ToolProps) {
       img?.close();
       setPicked(null);
       setImg(b);
-      trackToolUse(slug);
     } catch (e) {
       setError(e instanceof Error ? e.message : "This image couldn't be read.");
     }

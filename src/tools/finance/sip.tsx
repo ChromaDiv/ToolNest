@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
 import { Choice, Panel, Section } from "../shared/ui";
 import { GrowthChart } from "./growth-chart";
-import { CurrencySelect, Disclaimer, num, NumberField, Stat, useCurrency, useTrackWhen } from "./shared";
+import { CurrencySelect, Disclaimer, num, NumberField, Stat, useCurrency } from "./shared";
 
 /** SIP convention: invest at the start of each month, monthly rate = annual / 12. */
 const factor = (ratePct: number, months: number) => {
@@ -23,7 +22,7 @@ function series(monthly: number, ratePct: number, months: number) {
   return pts;
 }
 
-export default function Sip({ slug }: ToolProps) {
+export default function Sip() {
   const { cur, set, money, compact } = useCurrency();
   const [mode, setMode] = useState<"invest" | "goal">("invest");
   const [monthly, setMonthly] = useState("500");
@@ -38,7 +37,6 @@ export default function Sip({ slug }: ToolProps) {
   const valid = okBase && (mode === "invest" ? num(monthly) > 0 : num(goal) > 0);
   const fv = valid ? amount * factor(R, months) : 0;
   const invested = valid ? amount * months : 0;
-  useTrackWhen(slug, valid);
 
   return (
     <Panel>

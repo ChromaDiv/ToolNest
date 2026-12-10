@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { BoxEditor, type R } from "../shared/box-editor";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, MB, safeName } from "../shared/files";
@@ -44,7 +42,7 @@ function render(c: HTMLCanvasElement, img: ImageBitmap, boxes: R[], effect: Effe
   }
 }
 
-export default function RedactTool({ slug }: ToolProps) {
+export default function RedactTool() {
   const [file, setFile] = useState<File | null>(null);
   const [img, setImg] = useState<ImageBitmap | null>(null);
   const [boxes, setBoxes] = useState<R[]>([]);
@@ -90,7 +88,6 @@ export default function RedactTool({ slug }: ToolProps) {
     render(c, img, boxes, effect, strength);
     const type = file.type === "image/png" ? "image/png" : "image/jpeg";
     downloadBlob(await canvasBlob(c, type, 0.92), safeName(file.name.replace(/\.[^.]+$/, "") + "-redacted", type === "image/png" ? "png" : "jpg"));
-    trackToolUse(slug);
   };
 
   return (

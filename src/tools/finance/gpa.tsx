@@ -2,15 +2,14 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
 import { Panel } from "../shared/ui";
-import { Stat, useTrackWhen } from "./shared";
+import { Stat } from "./shared";
 import { gpa, GRADES } from "./units";
 
 type Row = { id: number; name: string; grade: string; credits: string };
 let next = 4;
 
-export default function GpaCalculator({ slug }: ToolProps) {
+export default function GpaCalculator() {
   const [rows, setRows] = useState<Row[]>([
     { id: 1, name: "", grade: "A", credits: "3" },
     { id: 2, name: "", grade: "B+", credits: "3" },
@@ -18,7 +17,6 @@ export default function GpaCalculator({ slug }: ToolProps) {
   ]);
   const patch = (id: number, v: Partial<Row>) => setRows((r) => r.map((x) => (x.id === id ? { ...x, ...v } : x)));
   const r = gpa(rows.map((x) => ({ grade: x.grade, credits: parseFloat(x.credits) })));
-  useTrackWhen(slug, rows.length !== 3);
   return (
     <Panel>
       <div className="space-y-2">

@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, formatBytes, MB } from "../shared/files";
 import { canvasBlob, pdfBlob } from "../shared/pdf";
@@ -17,7 +15,7 @@ let nextId = 1;
 const SIZES = { a4: [595.28, 841.89], letter: [612, 792] } as const;
 const MARGINS = { none: 0, small: 18, large: 40 } as const;
 
-export default function ImagesToPdf({ slug }: ToolProps) {
+export default function ImagesToPdf() {
   const [items, setItems] = useState<Item[]>([]);
   const [size, setSize] = useState<"a4" | "letter" | "fit">("a4");
   const [margin, setMargin] = useState<keyof typeof MARGINS>("small");
@@ -76,7 +74,6 @@ export default function ImagesToPdf({ slug }: ToolProps) {
         doc.addPage([pw, ph]).drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
       }
       setResult(pdfBlob(await doc.save()));
-      trackToolUse(slug);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Creating the PDF failed.");
     } finally {

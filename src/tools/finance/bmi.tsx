@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
 import { bmi } from "../text/logic";
 import { Choice, Panel } from "../shared/ui";
-import { NumberField, num, Stat, useTrackWhen } from "./shared";
+import { NumberField, num, Stat } from "./shared";
 
 const one = (v: number) => v.toFixed(1);
 
-export default function BmiCalculator({ slug }: ToolProps) {
+export default function BmiCalculator() {
   const [unit, setUnit] = useState<"metric" | "imperial">("metric");
   const [kg, setKg] = useState("70");
   const [cm, setCm] = useState("175");
@@ -20,7 +19,6 @@ export default function BmiCalculator({ slug }: ToolProps) {
   const h = metric ? num(cm) : (num(ft) * 12 + (num(inch) || 0)) * 2.54;
   const ok = w > 0 && h > 50 && h < 300;
   const r = ok ? bmi(w, h) : null;
-  useTrackWhen(slug, !!r);
   const range = r && (metric ? `${one(r.healthy[0])}–${one(r.healthy[1])} kg` : `${Math.round(r.healthy[0] / 0.45359237)}–${Math.round(r.healthy[1] / 0.45359237)} lb`);
   // Marker position on a 15–40 scale.
   const pos = r ? Math.min(100, Math.max(0, ((r.value - 15) / 25) * 100)) : 0;

@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import { Inter, Inter_Tight } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { InlineScript } from "@/components/inline-script";
 import { site } from "@/site.config";
 import "./globals.css";
+
+const heading = Inter_Tight({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-heading", display: "swap" });
+const text = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-text", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -22,8 +25,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#eceef1" },
+    { media: "(prefers-color-scheme: dark)", color: "#121417" },
   ],
 };
 
@@ -32,7 +35,7 @@ const themeScript = `try{var t=localStorage.getItem("theme");var d=t?t==="dark":
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${heading.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         <InlineScript html={themeScript} />
       </head>
@@ -48,7 +51,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <Analytics />
       </body>
     </html>
   );

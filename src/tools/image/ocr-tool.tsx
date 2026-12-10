@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, MB, safeName } from "../shared/files";
 import { ErrorText, Panel, Progress, Section } from "../shared/ui";
@@ -12,7 +10,7 @@ import { decode } from "./process";
 
 const V = "/vendor/tesseract";
 
-export default function OcrTool({ slug }: ToolProps) {
+export default function OcrTool() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
   const [text, setText] = useState<string | null>(null);
@@ -54,7 +52,6 @@ export default function OcrTool({ slug }: ToolProps) {
       const { data } = await worker.recognize(c);
       if (id !== run.current) return;
       setText(data.text.trim());
-      trackToolUse(slug);
     } catch (e) {
       if (id === run.current) setError(e instanceof Error && /couldn't be read/.test(e.message) ? e.message : "Text recognition failed. Check your connection and try again with a clearer image.");
     } finally {

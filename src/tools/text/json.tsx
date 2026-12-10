@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { useTrackWhen } from "../finance/shared";
 import { downloadBlob } from "../shared/files";
 import { Choice, Panel } from "../shared/ui";
 
@@ -16,13 +14,12 @@ function where(src: string, msg: string) {
   return ` (line ${line}, column ${+pos - before.lastIndexOf("\n")})`;
 }
 
-export default function JsonTool({ slug }: ToolProps) {
+export default function JsonTool() {
   const [text, setText] = useState("");
   const [indent, setIndent] = useState<"2" | "4" | "tab">("2");
   const [error, setError] = useState("");
   const [ok, setOk] = useState("");
   const [copied, setCopied] = useState(false);
-  useTrackWhen(slug, !!ok);
   const apply = (mode: "format" | "minify" | "sort") => {
     setOk("");
     try {

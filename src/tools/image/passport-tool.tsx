@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { BoxEditor, fitBox, type R } from "../shared/box-editor";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, MB } from "../shared/files";
@@ -51,7 +49,7 @@ function sheet(photo: HTMLCanvasElement) {
   return c;
 }
 
-export default function PassportTool({ slug }: ToolProps) {
+export default function PassportTool() {
   const [orig, setOrig] = useState<ImageBitmap | null>(null);
   const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [version, setVersion] = useState(0);
@@ -140,7 +138,6 @@ export default function PassportTool({ slug }: ToolProps) {
     const photo = output();
     const c = kind === "single" ? photo : sheet(photo);
     downloadBlob(await canvasBlob(c, "image/jpeg", 0.95), `passport-photo-${s.id}${kind === "sheet" ? "-4x6-sheet" : ""}.jpg`);
-    trackToolUse(slug);
   };
   const { cols, rows } = layout(mmPx(s.w), mmPx(s.h));
   const perSheet = cols * rows;

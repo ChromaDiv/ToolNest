@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { useTrackWhen } from "../finance/shared";
 import { downloadBlob } from "../shared/files";
 import { Field, Panel, Section } from "../shared/ui";
 
@@ -17,7 +15,7 @@ const FORMATS = [
 ] as const;
 type Fmt = (typeof FORMATS)[number]["id"];
 
-export default function BarcodeTool({ slug }: ToolProps) {
+export default function BarcodeTool() {
   const [fmt, setFmt] = useState<Fmt>("CODE128");
   const [value, setValue] = useState<string>(FORMATS[0].sample);
   const [height, setHeight] = useState(90);
@@ -26,7 +24,6 @@ export default function BarcodeTool({ slug }: ToolProps) {
   const [valid, setValid] = useState(true);
   const svg = useRef<SVGSVGElement>(null);
   const f = FORMATS.find((x) => x.id === fmt)!;
-  useTrackWhen(slug, valid && value !== f.sample);
 
   useEffect(() => {
     let alive = true;

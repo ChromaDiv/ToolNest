@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { trackToolUse } from "@/lib/supabase";
+import { useEffect, useState, type ReactNode } from "react";
 
 export const CURRENCIES = [
   { code: "USD", label: "$ US dollar" },
@@ -140,15 +139,3 @@ export function Disclaimer() {
 }
 
 /** Counts one use per page view once the visitor has produced a valid result. */
-export function useTrackWhen(slug: string, ready: boolean) {
-  const done = useRef(false);
-  useEffect(() => {
-    if (ready && !done.current) {
-      const t = setTimeout(() => {
-        done.current = true;
-        trackToolUse(slug);
-      }, 3000);
-      return () => clearTimeout(t);
-    }
-  }, [ready, slug]);
-}

@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
 import { Field, Panel, Section } from "../shared/ui";
 import { GrowthChart } from "./growth-chart";
-import { CurrencySelect, Disclaimer, num, NumberField, Stat, useCurrency, useTrackWhen } from "./shared";
+import { CurrencySelect, Disclaimer, num, NumberField, Stat, useCurrency } from "./shared";
 
 const FREQ = [
   { n: 1, label: "Yearly" },
@@ -28,7 +27,7 @@ export function compound(P: number, ratePct: number, years: number, n: number, m
   return { balance: bal, paid, points };
 }
 
-export default function Compound({ slug }: ToolProps) {
+export default function Compound() {
   const { cur, set, money, compact } = useCurrency();
   const [p, setP] = useState("10000");
   const [rate, setRate] = useState("7");
@@ -42,7 +41,6 @@ export default function Compound({ slug }: ToolProps) {
   const M = monthly === "" ? 0 : num(monthly);
   const valid = P >= 0 && R >= 0 && R <= 100 && Y >= 1 && Y <= 100 && M >= 0 && (P > 0 || M > 0);
   const res = valid ? compound(P, R, Y, freq, M) : null;
-  useTrackWhen(slug, !!res);
 
   return (
     <Panel>

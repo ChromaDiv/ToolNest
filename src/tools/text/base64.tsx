@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { useTrackWhen } from "../finance/shared";
 import { Dropzone } from "../shared/dropzone";
 import { formatBytes, MB } from "../shared/files";
 import { Choice, Panel } from "../shared/ui";
@@ -21,7 +19,7 @@ const dec = (s: string) => {
   return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
 };
 
-export default function Base64Tool({ slug }: ToolProps) {
+export default function Base64Tool() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [input, setInput] = useState("");
   const [url, setUrl] = useState(false);
@@ -34,7 +32,6 @@ export default function Base64Tool({ slug }: ToolProps) {
   } catch {
     error = "This isn't valid Base64 text, or it decodes to a file rather than text.";
   }
-  useTrackWhen(slug, !!output && input.length > 3);
   const shown = fileOut || output;
   return (
     <Panel>

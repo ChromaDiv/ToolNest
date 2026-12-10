@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
 import { Choice, Panel, Section } from "../shared/ui";
-import { CurrencySelect, Disclaimer, num, NumberField, Stat, useCurrency, useTrackWhen } from "./shared";
+import { CurrencySelect, Disclaimer, num, NumberField, Stat, useCurrency } from "./shared";
 
 type Row = { period: string; payment: number; principal: number; interest: number; balance: number };
 
@@ -21,7 +20,7 @@ export function amortize(P: number, annualRate: number, months: number) {
   return { emi, rows, totalInterest: rows.reduce((s, x) => s + x.interest, 0) };
 }
 
-export default function Loan({ slug }: ToolProps) {
+export default function Loan() {
   const { cur, set, money } = useCurrency();
   const [amount, setAmount] = useState("250000");
   const [rate, setRate] = useState("8.5");
@@ -34,7 +33,6 @@ export default function Loan({ slug }: ToolProps) {
   const months = Math.round(num(term) * (unit === "years" ? 12 : 1));
   const valid = P > 0 && R >= 0 && R <= 100 && months >= 1 && months <= 600;
   const res = valid ? amortize(P, R, months) : null;
-  useTrackWhen(slug, !!res);
 
   const yearly: Row[] = [];
   if (res) {

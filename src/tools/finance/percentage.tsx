@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
 import { Panel } from "../shared/ui";
-import { num, useTrackWhen } from "./shared";
+import { num } from "./shared";
 
 const f = (n: number) => (Number.isFinite(n) ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 }).format(n) : "–");
 
@@ -36,14 +35,13 @@ function Answer({ children }: { children: ReactNode }) {
   );
 }
 
-export default function Percentage({ slug }: ToolProps) {
+export default function Percentage() {
   const [a1, setA1] = useState("15");
   const [b1, setB1] = useState("240");
   const [a2, setA2] = useState("80");
   const [b2, setB2] = useState("100");
   const [a3, setA3] = useState("45");
   const [b3, setB3] = useState("60");
-  useTrackWhen(slug, true);
 
   const r1 = (num(a1) / 100) * num(b1);
   const r2 = ((num(b2) - num(a2)) / Math.abs(num(a2))) * 100;

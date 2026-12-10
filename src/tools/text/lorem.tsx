@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { useTrackWhen } from "../finance/shared";
 import { Choice, IntInput, Panel } from "../shared/ui";
 
 const WORDS = "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum".split(" ");
@@ -29,7 +27,7 @@ function make(kind: "p" | "s" | "w", n: number, classic: boolean) {
   return list.join(kind === "p" ? "\n\n" : " ");
 }
 
-export default function LoremTool({ slug }: ToolProps) {
+export default function LoremTool() {
   const [kind, setKind] = useState<"p" | "s" | "w">("p");
   const [n, setN] = useState(3);
   const [classic, setClassic] = useState(true);
@@ -41,7 +39,6 @@ export default function LoremTool({ slug }: ToolProps) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- randomness must come from the client
     setText(make(kind, n, classic));
   }, [kind, n, classic]);
-  useTrackWhen(slug, copied);
   const out = html && kind === "p" ? text.split("\n\n").map((p) => `<p>${p}</p>`).join("\n") : text;
   return (
     <Panel>

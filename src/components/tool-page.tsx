@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AdSlot } from "./ad-slot";
 import { Breadcrumbs } from "./breadcrumbs";
 import { Faq } from "./faq";
 import { Icon } from "./icons";
@@ -32,7 +31,7 @@ export function ToolPage({ tool, content, children }: { tool: Tool; content: Pag
   return (
     <div className="container-x pt-5">
       <Breadcrumbs items={crumbs} />
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="mt-8 grid gap-10 max-w-[860px]">
         <div className="min-w-0">
           <header className="max-w-[60ch]">
             <h1 className="type-h1">{content.h1}</h1>
@@ -46,10 +45,6 @@ export function ToolPage({ tool, content, children }: { tool: Tool; content: Pag
           </header>
 
           <div className="mt-8">{children}</div>
-
-          <div className="mt-8">
-            <AdSlot variant="banner" />
-          </div>
 
           <div className="mt-16 space-y-16">
             <section aria-labelledby="how-to">
@@ -100,12 +95,6 @@ export function ToolPage({ tool, content, children }: { tool: Tool; content: Pag
             </section>
           </div>
         </div>
-
-        <aside className="hidden lg:block" aria-hidden="true">
-          <div className="sticky top-20">
-            <AdSlot variant="sidebar" />
-          </div>
-        </aside>
       </div>
 
       <JsonLd

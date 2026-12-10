@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, safeName } from "../shared/files";
 import { openForEdit, PDF_MAX, pdfBlob } from "../shared/pdf";
@@ -20,7 +18,7 @@ const FIELDS: { k: keyof Meta; label: string; hint?: string }[] = [
 ];
 const EMPTY: Meta = { title: "", author: "", subject: "", keywords: "", creator: "", producer: "" };
 
-export default function MetadataTool({ slug }: ToolProps) {
+export default function MetadataTool() {
   const [file, setFile] = useState<File | null>(null);
   const [meta, setMeta] = useState<Meta>(EMPTY);
   const [error, setError] = useState("");
@@ -57,7 +55,6 @@ export default function MetadataTool({ slug }: ToolProps) {
       d.setCreator(meta.creator);
       d.setProducer(meta.producer);
       downloadBlob(pdfBlob(await d.save()), safeName(file.name, "pdf"));
-      trackToolUse(slug);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Saving failed.");
     } finally {

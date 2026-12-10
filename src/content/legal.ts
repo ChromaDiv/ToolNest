@@ -39,7 +39,7 @@ export const legalContent: Record<"about" | "privacy" | "terms", LegalPage> = {
       {
         heading: "How the site is funded",
         paragraphs: [
-          "The site is free to use. Running it costs money for hosting and a little for development time. In the future we may show advertising to cover those costs. If we do, we will keep ads out of the way of the tools, and our privacy policy explains what that involves. We will not charge for the tools described here, add watermarks, or sell your files, because we never have them.",
+          "ToolNest is part of MyMacLab, a small family of free apps by ChromaDiv, alongside DeskReach and DeskRemote. It has no ads, no analytics and no paid tier. We will not charge for the tools described here, add watermarks, or sell your files, because we never have them.",
         ],
       },
       {
@@ -54,9 +54,9 @@ export const legalContent: Record<"about" | "privacy" | "terms", LegalPage> = {
   privacy: {
     title: "Privacy Policy",
     description:
-      "How ToolNest handles your data: files stay in your browser, and we collect only anonymous usage counts, feedback messages and basic server logs.",
+      "How ToolNest handles your data: files stay in your browser, there are no ads or analytics, and we keep only messages you send and server logs.",
     h1: "Privacy Policy",
-    updated: "2026-11-09",
+    updated: "2026-12-11",
     sections: [
       {
         heading: "The short version",
@@ -69,12 +69,6 @@ export const legalContent: Record<"about" | "privacy" | "terms", LegalPage> = {
         paragraphs: [
           "When you compress an image, merge a PDF, create a QR code or use a calculator, the work happens on your device. We do not receive your files, the numbers you enter or the data you encode. We cannot read them, store them or recover them for you, so please keep your own copies.",
           "The background remover downloads an AI model to your browser the first time you use it, and your browser keeps it in its cache. After that it runs on your device and your photos are not sent anywhere.",
-        ],
-      },
-      {
-        heading: "Anonymous usage counts",
-        paragraphs: [
-          "To learn which tools are useful, we record a simple count each time a tool is used. The record contains the name of the tool and the date. It contains no personal data, no file names and no file contents, and it does not use cookies. We use these totals to decide what to improve or build next.",
         ],
       },
       {
@@ -91,10 +85,9 @@ export const legalContent: Record<"about" | "privacy" | "terms", LegalPage> = {
         ],
       },
       {
-        heading: "Advertising and cookies",
+        heading: "No ads, analytics or cookies",
         paragraphs: [
-          "We may show ads in the future, and if we do, we expect to use Google AdSense. Google and its partners may use cookies and similar technologies to serve and measure ads, including ads based on your earlier visits to this and other websites. You can read how Google uses data at https://policies.google.com/technologies/ads.",
-          "You can opt out of personalized advertising at https://adssettings.google.com. You can also block or delete cookies in your browser settings. If advertising goes live, we will update this policy and show any consent choices required where you live.",
+          "The site shows no advertising, runs no analytics and sets no cookies. We do not count which tools you use or track you across pages or other websites.",
         ],
       },
       {
@@ -112,7 +105,7 @@ export const legalContent: Record<"about" | "privacy" | "terms", LegalPage> = {
       {
         heading: "Changes to this policy",
         paragraphs: [
-          "We may update this policy when the site changes, for example when we begin showing ads. The date at the top shows when it was last revised. Continued use of the site after a change means you accept the updated policy.",
+          "We may update this policy when the site changes. The date at the top shows when it was last revised. Continued use of the site after a change means you accept the updated policy.",
         ],
       },
       {

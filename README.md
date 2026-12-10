@@ -1,4 +1,6 @@
-# ToolNest
+# DeskKit
+
+Part of [MyMacLab](https://mymaclab.com) by ChromaDiv, alongside DeskReach and DeskRemote. Live at https://tools.mymaclab.com (formerly ToolNest at tool.wetwo.tech). No ads, no analytics, no usage counting.
 
 Free online tools (images, PDFs, QR codes, calculators, background removal) built with Next.js 16, TypeScript and Tailwind CSS 4. **All file processing happens in the visitor's browser**: nothing is uploaded.
 
@@ -15,7 +17,7 @@ npm run build && npm start   # production build
 npm run typecheck && npm run lint
 ```
 
-Supabase is optional. Without it, every tool works, the contact form shows a friendly "not connected yet" message, and usage counting is skipped.
+Supabase is optional and used only by the contact form. Without it, every tool works and the form shows a friendly "not connected yet" message.
 
 ## Connect Supabase (contact form + popular tools)
 
@@ -41,9 +43,9 @@ Supabase is optional. Without it, every tool works, the contact form shows a fri
 
 The build is fully static (plus hourly ISR for the home page's popular tools), so it fits the free Hobby tier.
 
-## Adding AdSense later
+## Ads
 
-Fixed-size empty slots are already reserved (`src/components/ad-slot.tsx`: a 728×90 / 320×100 banner below each tool and a 300×600 sticky sidebar on desktop), so ads won't shift the layout. When you add ad code, also extend the CSP in `next.config.ts` (`script-src`, `img-src`, `frame-src`, `connect-src`) for Google's domains, and add a consent banner where required.
+DeskKit has none, by MyMacLab's promise.
 
 ## Project map
 

@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
 import { ageParts } from "../text/logic";
 import { Field, Panel } from "../shared/ui";
-import { Stat, useTrackWhen } from "./shared";
+import { Stat } from "./shared";
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const parse = (s: string) => {
@@ -14,7 +13,7 @@ const parse = (s: string) => {
 const n = (v: number) => new Intl.NumberFormat("en-US").format(v);
 const WEEKDAY = new Intl.DateTimeFormat("en-US", { weekday: "long" });
 
-export default function AgeCalculator({ slug }: ToolProps) {
+export default function AgeCalculator() {
   const [dob, setDob] = useState("");
   const [at, setAt] = useState("");
   // Today is only known in the browser; set it after hydration so server and client markup match.
@@ -26,7 +25,6 @@ export default function AgeCalculator({ slug }: ToolProps) {
   const to = parse(at);
   const bad = from && to && from > to;
   const r = from && to && !bad ? ageParts(from, to) : null;
-  useTrackWhen(slug, !!r);
 
   return (
     <Panel>

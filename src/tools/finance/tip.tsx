@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import type { ToolProps } from "@/components/tool-renderer";
 import { IntInput, Panel } from "../shared/ui";
-import { CurrencySelect, NumberField, num, Stat, useCurrency, useTrackWhen } from "./shared";
+import { CurrencySelect, NumberField, num, Stat, useCurrency } from "./shared";
 
 const PRESETS = [10, 12, 15, 18, 20, 25];
 
-export default function TipCalculator({ slug }: ToolProps) {
+export default function TipCalculator() {
   const { cur, set: setCur, money } = useCurrency();
   const [bill, setBill] = useState("60");
   const [pct, setPct] = useState("15");
@@ -23,7 +22,6 @@ export default function TipCalculator({ slug }: ToolProps) {
     total = Math.ceil(total / people) * people;
     tip = total - b;
   }
-  useTrackWhen(slug, ok && bill !== "60");
   return (
     <Panel>
       <div className="flex justify-end">

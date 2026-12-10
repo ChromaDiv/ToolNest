@@ -5,11 +5,8 @@ import { JsonLd } from "@/components/json-ld";
 import { ToolList } from "@/components/tool-list";
 import { ToolSearch } from "@/components/tool-search";
 import { pageMeta } from "@/lib/meta";
-import { getPopularSlugs } from "@/lib/supabase";
-import { categories, toolBySlug, tools, toolsIn, type Tool } from "@/lib/tools";
+import { categories, tools, toolsIn } from "@/lib/tools";
 import { absUrl, site } from "@/site.config";
-
-export const revalidate = 3600;
 
 export const metadata: Metadata = pageMeta({
   title: `${site.name}: Free Image, PDF & QR Tools Online`,
@@ -19,10 +16,14 @@ export const metadata: Metadata = pageMeta({
   path: "/",
 });
 
-export default async function Home() {
-  const popularSlugs = await getPopularSlugs();
-  const fromDb = popularSlugs.map((s) => toolBySlug.get(s)).filter((t): t is Tool => !!t).slice(0, 6);
-  const popular = fromDb.length >= 3 ? fromDb : tools.filter((t) => t.featured).slice(0, 6);
+const JOBS = [
+  { label: "A photo for an online form", from: "4.2 MB", to: "96 KB", href: "/compress-image-to-100kb" },
+  { label: "Three scans for one email", from: "3 PDFs", to: "1 PDF", href: "/merge-pdf" },
+  { label: "Your Wi‑Fi for guests", from: "Password", to: "QR code", href: "/wifi-qr-code-generator" },
+];
+
+export default function Home() {
+  const popular = tools.filter((t) => t.featured).slice(0, 6);
 
   return (
     <>
@@ -49,9 +50,12 @@ export default async function Home() {
         ]}
       />
 
-      <section className="container-x pt-16 pb-12 text-center sm:pt-24 sm:pb-16">
-        <h1 className="h-display mx-auto max-w-[18ch]">Free online tools for images, PDFs and more.</h1>
-        <p className="mx-auto mt-5 max-w-[52ch] text-[1.1875rem] leading-relaxed text-muted sm:text-[1.3125rem]">
+      <section className="container-x pt-14 pb-12 text-center sm:pt-24 sm:pb-16">
+        <p className="text-[0.9375rem] text-muted">
+          <span className="font-semibold text-accent">DeskKit</span> · free tools that run in your browser
+        </p>
+        <h1 className="h-display ink-metal mx-auto mt-4 max-w-[14ch] pb-1">Every small file job, done here.</h1>
+        <p className="mx-auto mt-6 max-w-[52ch] text-[1.1875rem] leading-relaxed text-muted sm:text-[1.3125rem]">
           Compress images, edit PDFs, make QR codes and work out loan payments. Free, no sign-up, and your files never
           leave your device.
         </p>
@@ -64,6 +68,20 @@ export default async function Home() {
               <Link href={`#${c.id}`} className="chip">
                 {c.name}
               </Link>
+            </li>
+          ))}
+        </ul>
+        <ul role="list" className="mx-auto mt-14 grid max-w-[920px] gap-3 text-left sm:grid-cols-3" aria-label="What DeskKit does">
+          {JOBS.map((j, i) => (
+            <li key={j.href}>
+              <a href={j.href} className="job tile flex h-full flex-col gap-3 p-5" style={{ "--d": `${i * 2}s` } as React.CSSProperties}>
+                <span className="text-sm font-medium text-muted">{j.label}</span>
+                <span className="flex items-center gap-2.5 font-display text-[1.375rem] font-bold tracking-[-0.03em]">
+                  <span className="num text-muted line-through decoration-1">{j.from}</span>
+                  <Icon name="chevron" size={18} className="text-accent" />
+                  <span className="num">{j.to}</span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>

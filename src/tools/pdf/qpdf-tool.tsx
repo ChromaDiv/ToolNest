@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Icon } from "@/components/icons";
 import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, formatBytes, safeName } from "../shared/files";
 import { PDF_MAX, pdfBlob } from "../shared/pdf";
@@ -37,7 +36,7 @@ const COPY: Record<Mode, { button: string; busy: string; suffix: string }> = {
   flatten: { button: "Flatten PDF", busy: "Flattening…", suffix: "flattened" },
 };
 
-export default function QpdfTool({ slug, mode }: ToolProps & { mode: Mode }) {
+export default function QpdfTool({ mode }: ToolProps & { mode: Mode }) {
   const [file, setFile] = useState<File | null>(null);
   const [pw, setPw] = useState("");
   const [pw2, setPw2] = useState("");
@@ -65,7 +64,6 @@ export default function QpdfTool({ slug, mode }: ToolProps & { mode: Mode }) {
       const out = await qpdf(await file.arrayBuffer(), args);
       const blob = pdfBlob(out);
       setDone({ blob, name: safeName(file.name.replace(/\.pdf$/i, "") + "-" + c.suffix, "pdf") });
-      trackToolUse(slug);
     } catch (e) {
       const err = e as Error & { code?: number };
       const msg = err.message || "";

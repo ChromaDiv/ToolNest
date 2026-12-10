@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, formatBytes, MB, safeName } from "../shared/files";
 import { Choice, ErrorText, Field, Panel, Progress, Section } from "../shared/ui";
@@ -14,7 +12,7 @@ const MAX_SIDE = 2048;
 // Transparency pattern built from theme tokens.
 const checker = "bg-[repeating-conic-gradient(var(--surface-2)_0_25%,var(--surface)_0_50%)] bg-[length:20px_20px]";
 
-export default function BgTool({ slug }: ToolProps) {
+export default function BgTool() {
   const worker = useRef<Worker | null>(null);
   // Only the latest request may update the UI; picking a new photo supersedes the one in progress.
   const current = useRef(0);
@@ -76,7 +74,6 @@ export default function BgTool({ slug }: ToolProps) {
       out.height = result.height;
       out.getContext("2d")!.putImageData(result, 0, 0);
       setCut(out);
-      trackToolUse(slug);
     } catch (e) {
       if (stale()) return;
       console.error(e);

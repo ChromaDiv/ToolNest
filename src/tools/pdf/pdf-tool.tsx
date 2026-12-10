@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { Icon } from "@/components/icons";
 import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, formatBytes, safeName, zipBlobs } from "../shared/files";
 import { canvasBlob, openForEdit, openForRender, parseRanges, PDF_MAX, pdfBlob, pageView, renderPage } from "../shared/pdf";
@@ -30,7 +29,7 @@ const actionLabel: Record<PdfMode, string> = {
   "to-images": "Convert to images",
 };
 
-export default function PdfTool({ slug, mode, preset }: ToolProps & { mode: string }) {
+export default function PdfTool({ mode, preset }: ToolProps & { mode: string }) {
   const m = mode as PdfMode;
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
@@ -259,7 +258,6 @@ export default function PdfTool({ slug, mode, preset }: ToolProps & { mode: stri
         res = files.length === 1 ? files[0] : { name: `${base}-images.zip`, blob: await zipBlobs(files), note: `${files.length} images in a ZIP file` };
       }
       setResult(res);
-      trackToolUse(slug);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {

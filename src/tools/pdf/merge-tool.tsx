@@ -2,8 +2,6 @@
 
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, formatBytes } from "../shared/files";
 import { openForEdit, PDF_MAX, pdfBlob } from "../shared/pdf";
@@ -13,7 +11,7 @@ import { ErrorText, Panel, Progress, Section } from "../shared/ui";
 type Item = { id: number; file: File };
 let nextId = 1;
 
-export default function MergeTool({ slug }: ToolProps) {
+export default function MergeTool() {
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState<number | null>(null);
   const [error, setError] = useState("");
@@ -53,7 +51,6 @@ export default function MergeTool({ slug }: ToolProps) {
         pages.forEach((p) => out.addPage(p));
       }
       setResult(pdfBlob(await out.save()));
-      trackToolUse(slug);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Merging failed.");
     } finally {

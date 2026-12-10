@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { trackToolUse } from "@/lib/supabase";
 import { Dropzone } from "../shared/dropzone";
 import { downloadBlob, MB, safeName } from "../shared/files";
 import { canvasBlob } from "../shared/pdf";
@@ -65,7 +63,7 @@ function draw(c: HTMLCanvasElement, img: ImageBitmap, o: Opts) {
   block(o.bottom, false);
 }
 
-export default function TextTool({ slug }: ToolProps) {
+export default function TextTool() {
   const [file, setFile] = useState<File | null>(null);
   const [img, setImg] = useState<ImageBitmap | null>(null);
   const [o, setO] = useState<Opts>({ top: "", bottom: "", size: 10, color: "#ffffff", outline: true, caps: true, font: "impact" });
@@ -92,7 +90,6 @@ export default function TextTool({ slug }: ToolProps) {
   const save = async () => {
     if (!canvas.current || !file) return;
     downloadBlob(await canvasBlob(canvas.current, "image/jpeg", 0.92), safeName(file.name.replace(/\.[^.]+$/, "") + "-text", "jpg"));
-    trackToolUse(slug);
   };
 
   return (

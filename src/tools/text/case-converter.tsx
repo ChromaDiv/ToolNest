@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
-import { useTrackWhen } from "../finance/shared";
 import { Panel } from "../shared/ui";
 import { toCase, type CaseId } from "./logic";
 
@@ -19,11 +17,10 @@ const CASES: { id: CaseId; label: string }[] = [
   { id: "kebab", label: "kebab-case" },
 ];
 
-export default function CaseConverter({ slug }: ToolProps) {
+export default function CaseConverter() {
   const [text, setText] = useState("");
   const [last, setLast] = useState<CaseId | null>(null);
   const [copied, setCopied] = useState(false);
-  useTrackWhen(slug, !!last);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);

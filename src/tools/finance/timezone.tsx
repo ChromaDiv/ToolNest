@@ -2,9 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/icons";
-import type { ToolProps } from "@/components/tool-renderer";
 import { Panel } from "../shared/ui";
-import { useTrackWhen } from "./shared";
 import { hourIn, instant, offset } from "./tz";
 
 const COMMON = ["America/Los_Angeles", "America/New_York", "Europe/London", "Europe/Paris", "Asia/Dubai", "Asia/Karachi", "Asia/Kolkata", "Asia/Singapore", "Asia/Tokyo", "Australia/Sydney"];
@@ -12,7 +10,7 @@ const pretty = (z: string) => z.split("/").pop()!.replace(/_/g, " ");
 
 const fmtOff = (m: number) => `UTC${m >= 0 ? "+" : "−"}${String(Math.floor(Math.abs(m) / 60)).padStart(2, "0")}:${String(Math.abs(m) % 60).padStart(2, "0")}`;
 
-export default function TimezoneConverter({ slug }: ToolProps) {
+export default function TimezoneConverter() {
   const zones = useMemo(() => {
     try {
       return Intl.supportedValuesOf("timeZone");
@@ -33,7 +31,6 @@ export default function TimezoneConverter({ slug }: ToolProps) {
     setDate(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`);
   }, []);
   const at = date && time ? instant(date, time, from) : null;
-  useTrackWhen(slug, !!at && time !== "09:00");
   const fmt = (z: string) => new Intl.DateTimeFormat("en-GB", { timeZone: z, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
   return (
