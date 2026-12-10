@@ -34,7 +34,7 @@ export default function Home() {
             "@type": "Organization",
             name: site.name,
             url: site.url,
-            logo: absUrl("/icon.svg"),
+            logo: absUrl("/logo.png"),
           },
           {
             "@context": "https://schema.org",

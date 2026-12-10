@@ -4,7 +4,7 @@ Part of [MyMacLab](https://mymaclab.com) by ChromaDiv, alongside DeskReach and D
 
 Free online tools (images, PDFs, QR codes, calculators, background removal) built with Next.js 16, TypeScript and Tailwind CSS 4. **All file processing happens in the visitor's browser**: nothing is uploaded.
 
-Brand name, domain and tagline live in `src/site.config.ts`. Design rules are in `DESIGN.md`, decisions and licensing in `DECISIONS.md`, and build status in `PROGRESS.md`.
+Brand name, domain and tagline live in `src/site.config.ts`. The icon is an Icon Composer document, `design/DeskKit.icon` (built like DeskReach's and DeskRemote's); run `design/make-icons.sh` after changing it. Design rules are in `DESIGN.md`, decisions and licensing in `DECISIONS.md`, and build status in `PROGRESS.md`.
 
 ## Run locally
 
